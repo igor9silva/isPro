@@ -13,6 +13,7 @@ import { Route as SohamRouteImport } from './routes/soham'
 import { Route as ParallelTriples101RouteImport } from './routes/parallel-triples-101'
 import { Route as Modulo101RouteImport } from './routes/modulo-101'
 import { Route as GenUiRouteImport } from './routes/gen-ui'
+import { Route as DisplacementCoversRouteImport } from './routes/displacement-covers'
 import { Route as AgiRouteImport } from './routes/agi'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -36,6 +37,11 @@ const GenUiRoute = GenUiRouteImport.update({
   path: '/gen-ui',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisplacementCoversRoute = DisplacementCoversRouteImport.update({
+  id: '/displacement-covers',
+  path: '/displacement-covers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgiRoute = AgiRouteImport.update({
   id: '/agi',
   path: '/agi',
@@ -50,6 +56,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
+  '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
+  '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
+  '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agi'
+    | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
     | '/parallel-triples-101'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agi'
+    | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
     | '/parallel-triples-101'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agi'
+    | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
     | '/parallel-triples-101'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgiRoute: typeof AgiRoute
+  DisplacementCoversRoute: typeof DisplacementCoversRoute
   GenUiRoute: typeof GenUiRoute
   Modulo101Route: typeof Modulo101Route
   ParallelTriples101Route: typeof ParallelTriples101Route
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GenUiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/displacement-covers': {
+      id: '/displacement-covers'
+      path: '/displacement-covers'
+      fullPath: '/displacement-covers'
+      preLoaderRoute: typeof DisplacementCoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/agi': {
       id: '/agi'
       path: '/agi'
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgiRoute: AgiRoute,
+  DisplacementCoversRoute: DisplacementCoversRoute,
   GenUiRoute: GenUiRoute,
   Modulo101Route: Modulo101Route,
   ParallelTriples101Route: ParallelTriples101Route,

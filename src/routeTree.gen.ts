@@ -13,6 +13,7 @@ import { Route as SohamRouteImport } from './routes/soham'
 import { Route as ParallelTriples101RouteImport } from './routes/parallel-triples-101'
 import { Route as ParallelRowsRouteImport } from './routes/parallel-rows'
 import { Route as Modulo101RouteImport } from './routes/modulo-101'
+import { Route as MixedVanDerWaerdenRouteImport } from './routes/mixed-van-der-waerden'
 import { Route as GenUiRouteImport } from './routes/gen-ui'
 import { Route as DisplacementCoversRouteImport } from './routes/displacement-covers'
 import { Route as AgiRouteImport } from './routes/agi'
@@ -36,6 +37,11 @@ const ParallelRowsRoute = ParallelRowsRouteImport.update({
 const Modulo101Route = Modulo101RouteImport.update({
   id: '/modulo-101',
   path: '/modulo-101',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MixedVanDerWaerdenRoute = MixedVanDerWaerdenRouteImport.update({
+  id: '/mixed-van-der-waerden',
+  path: '/mixed-van-der-waerden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GenUiRoute = GenUiRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/agi': typeof AgiRoute
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
+  '/mixed-van-der-waerden': typeof MixedVanDerWaerdenRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/agi': typeof AgiRoute
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
+  '/mixed-van-der-waerden': typeof MixedVanDerWaerdenRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/agi': typeof AgiRoute
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
+  '/mixed-van-der-waerden': typeof MixedVanDerWaerdenRoute
   '/modulo-101': typeof Modulo101Route
   '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/agi'
     | '/displacement-covers'
     | '/gen-ui'
+    | '/mixed-van-der-waerden'
     | '/modulo-101'
     | '/parallel-rows'
     | '/parallel-triples-101'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/agi'
     | '/displacement-covers'
     | '/gen-ui'
+    | '/mixed-van-der-waerden'
     | '/modulo-101'
     | '/parallel-rows'
     | '/parallel-triples-101'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/agi'
     | '/displacement-covers'
     | '/gen-ui'
+    | '/mixed-van-der-waerden'
     | '/modulo-101'
     | '/parallel-rows'
     | '/parallel-triples-101'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AgiRoute: typeof AgiRoute
   DisplacementCoversRoute: typeof DisplacementCoversRoute
   GenUiRoute: typeof GenUiRoute
+  MixedVanDerWaerdenRoute: typeof MixedVanDerWaerdenRoute
   Modulo101Route: typeof Modulo101Route
   ParallelRowsRoute: typeof ParallelRowsRoute
   ParallelTriples101Route: typeof ParallelTriples101Route
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/modulo-101'
       fullPath: '/modulo-101'
       preLoaderRoute: typeof Modulo101RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mixed-van-der-waerden': {
+      id: '/mixed-van-der-waerden'
+      path: '/mixed-van-der-waerden'
+      fullPath: '/mixed-van-der-waerden'
+      preLoaderRoute: typeof MixedVanDerWaerdenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gen-ui': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgiRoute: AgiRoute,
   DisplacementCoversRoute: DisplacementCoversRoute,
   GenUiRoute: GenUiRoute,
+  MixedVanDerWaerdenRoute: MixedVanDerWaerdenRoute,
   Modulo101Route: Modulo101Route,
   ParallelRowsRoute: ParallelRowsRoute,
   ParallelTriples101Route: ParallelTriples101Route,

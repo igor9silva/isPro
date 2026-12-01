@@ -13,6 +13,7 @@ function RouteComponent() {
 			<Link to="/parallel-triples-101">Nine parallel triples on the 101-cycle</Link>
 			<Link to="/displacement-covers">Covering every displacement by parallel triples</Link>
 			<Link to="/parallel-rows">The longest progression in two parallel rows</Link>
+			<Link to="/mixed-van-der-waerden">How far can nine colors go?</Link>
 			<Button variant="link" asChild>
 				<a href="mailto:support@igorsilva.pro">Get Support</a>
 			</Button>

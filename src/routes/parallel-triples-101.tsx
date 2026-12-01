@@ -8,7 +8,7 @@ const description =
 const url = 'https://igorsilva.pro/parallel-triples-101';
 const assets = '/papers/parallel-triples-101';
 const archive =
-	'https://github.com/igor9silva/open-math-agents/tree/8d139a4479afa48d397f935819f55a684a9d1e11/research/erdos142/parallel-triples-101';
+	'https://github.com/igor9silva/open-math-agents/tree/87a0cdac917d143b98cd61567fe1c049e9b24833/research/erdos142/parallel-triples-101';
 
 export const Route = createFileRoute('/parallel-triples-101')({
 	head: () => ({
@@ -100,6 +100,13 @@ function ParallelTriples() {
 								that minimum is 17. Nine triples need <strong>55 positions</strong>{' '}
 								and a step of 21. At either minimum, the pattern is unique up to
 								reflection once the interval is fixed.
+							</p>
+							<p>
+								There is also a result for every interval length. Let U count the
+								most triples of consecutive marks a free set can contain. Then the
+								largest number of marks in any free set lies between 3U and 5U + 2.
+								Keep the marks in one residue class modulo five and each can grow
+								into a block of three. The paper proves why that construction works.
 							</p>
 						</section>
 						<section>

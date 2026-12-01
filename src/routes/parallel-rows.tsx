@@ -8,7 +8,7 @@ const description =
 const url = 'https://igorsilva.pro/parallel-rows';
 const assets = '/papers/parallel-rows';
 const archive =
-	'https://github.com/igor9silva/open-math-agents/tree/8ce5a74516039360c23ddc79a9f70cdef53d4609/research/erdos142/parallel-rows';
+	'https://github.com/igor9silva/open-math-agents/tree/a5a23e6985a77ad4fd2e3755ae8227613a6955c7/research/erdos142/parallel-rows';
 const imageDescription =
 	'Two rows of marks starting five apart give longest runs of four, six and eight terms as each row grows.';
 
@@ -85,10 +85,9 @@ function ParallelRows() {
 						<section>
 							<h2>What was checked</h2>
 							<p>
-								The Lean kernel verified the criterion for every pair of row lengths,
-								positive step and positive starting gap. A separate program searched
-								217,668 finite examples. The paper also gives a counting formula and a
-								proof of its least period.{' '}
+								The Lean kernel verified the longest progression for every pair of row lengths,
+								the exact counting formula and its least period. A separate program searched
+								217,668 finite examples.{' '}
 								<a href={archive}>Proofs and reproduction instructions</a>
 							</p>
 							<p>

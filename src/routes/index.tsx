@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { Button } from '~/components/ui/button';
 
 export const Route = createFileRoute('/')({
@@ -9,6 +9,7 @@ function RouteComponent() {
 	return (
 		<div className="flex flex-col items-center justify-center min-h-screen bg-background gap-4">
 			<div className="text-4xl font-bold">isPro</div>
+			<Link to="/modulo-101">Four-term progressions modulo 101</Link>
 			<Button variant="link" asChild>
 				<a href="mailto:support@igorsilva.pro">Get Support</a>
 			</Button>

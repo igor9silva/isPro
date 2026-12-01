@@ -3,13 +3,16 @@ export const seo = ({
 	description,
 	keywords,
 	image,
+	url = 'https://igorsilva.pro',
+	type = 'website',
 }: {
 	title: string;
 	description?: string;
 	image?: string;
 	keywords?: string;
+	url?: string;
+	type?: 'website' | 'article';
 }) => {
-	//
 	const URL = 'https://igorsilva.pro';
 
 	const tags = [
@@ -20,16 +23,16 @@ export const seo = ({
 		{ name: 'twitter:description', content: description },
 		{ name: 'twitter:creator', content: '@igor9silva' },
 		{ name: 'twitter:site', content: '@igor9silva' },
-		{ name: 'og:type', content: 'website' },
-		{ name: 'og:title', content: title },
-		{ name: 'og:description', content: description },
-		{ name: 'og:site_name', content: 'isPro' },
-		{ name: 'og:url', content: URL },
+		{ property: 'og:type', content: type },
+		{ property: 'og:title', content: title },
+		{ property: 'og:description', content: description },
+		{ property: 'og:site_name', content: 'isPro' },
+		{ property: 'og:url', content: url },
 		...(image
 			? [
 					{ name: 'twitter:image', content: URL + image },
 					{ name: 'twitter:card', content: 'summary_large_image' },
-					{ name: 'og:image', content: URL + image },
+					{ property: 'og:image', content: URL + image },
 				]
 			: []),
 	];

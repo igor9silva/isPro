@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SohamRouteImport } from './routes/soham'
+import { Route as Modulo101RouteImport } from './routes/modulo-101'
 import { Route as GenUiRouteImport } from './routes/gen-ui'
 import { Route as AgiRouteImport } from './routes/agi'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +18,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SohamRoute = SohamRouteImport.update({
   id: '/soham',
   path: '/soham',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo101Route = Modulo101RouteImport.update({
+  id: '/modulo-101',
+  path: '/modulo-101',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GenUiRoute = GenUiRouteImport.update({
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
+  '/modulo-101': typeof Modulo101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
+  '/modulo-101': typeof Modulo101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
+  '/modulo-101': typeof Modulo101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agi' | '/gen-ui' | '/soham'
+  fullPaths: '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agi' | '/gen-ui' | '/soham'
-  id: '__root__' | '/' | '/agi' | '/gen-ui' | '/soham'
+  to: '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
+  id: '__root__' | '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgiRoute: typeof AgiRoute
   GenUiRoute: typeof GenUiRoute
+  Modulo101Route: typeof Modulo101Route
   SohamRoute: typeof SohamRoute
 }
 
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/soham'
       fullPath: '/soham'
       preLoaderRoute: typeof SohamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo-101': {
+      id: '/modulo-101'
+      path: '/modulo-101'
+      fullPath: '/modulo-101'
+      preLoaderRoute: typeof Modulo101RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gen-ui': {
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgiRoute: AgiRoute,
   GenUiRoute: GenUiRoute,
+  Modulo101Route: Modulo101Route,
   SohamRoute: SohamRoute,
 }
 export const routeTree = rootRouteImport

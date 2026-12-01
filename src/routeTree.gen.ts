@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SohamRouteImport } from './routes/soham'
+import { Route as ParallelTriples101RouteImport } from './routes/parallel-triples-101'
 import { Route as Modulo101RouteImport } from './routes/modulo-101'
 import { Route as GenUiRouteImport } from './routes/gen-ui'
 import { Route as AgiRouteImport } from './routes/agi'
@@ -18,6 +19,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SohamRoute = SohamRouteImport.update({
   id: '/soham',
   path: '/soham',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParallelTriples101Route = ParallelTriples101RouteImport.update({
+  id: '/parallel-triples-101',
+  path: '/parallel-triples-101',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Modulo101Route = Modulo101RouteImport.update({
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,34 @@ export interface FileRoutesById {
   '/agi': typeof AgiRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
+  fullPaths:
+    | '/'
+    | '/agi'
+    | '/gen-ui'
+    | '/modulo-101'
+    | '/parallel-triples-101'
+    | '/soham'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
-  id: '__root__' | '/' | '/agi' | '/gen-ui' | '/modulo-101' | '/soham'
+  to:
+    | '/'
+    | '/agi'
+    | '/gen-ui'
+    | '/modulo-101'
+    | '/parallel-triples-101'
+    | '/soham'
+  id:
+    | '__root__'
+    | '/'
+    | '/agi'
+    | '/gen-ui'
+    | '/modulo-101'
+    | '/parallel-triples-101'
+    | '/soham'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +104,7 @@ export interface RootRouteChildren {
   AgiRoute: typeof AgiRoute
   GenUiRoute: typeof GenUiRoute
   Modulo101Route: typeof Modulo101Route
+  ParallelTriples101Route: typeof ParallelTriples101Route
   SohamRoute: typeof SohamRoute
 }
 
@@ -86,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/soham'
       fullPath: '/soham'
       preLoaderRoute: typeof SohamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parallel-triples-101': {
+      id: '/parallel-triples-101'
+      path: '/parallel-triples-101'
+      fullPath: '/parallel-triples-101'
+      preLoaderRoute: typeof ParallelTriples101RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/modulo-101': {
@@ -124,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgiRoute: AgiRoute,
   GenUiRoute: GenUiRoute,
   Modulo101Route: Modulo101Route,
+  ParallelTriples101Route: ParallelTriples101Route,
   SohamRoute: SohamRoute,
 }
 export const routeTree = rootRouteImport

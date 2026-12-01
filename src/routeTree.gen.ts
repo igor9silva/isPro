@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SohamRouteImport } from './routes/soham'
 import { Route as ParallelTriples101RouteImport } from './routes/parallel-triples-101'
+import { Route as ParallelRowsRouteImport } from './routes/parallel-rows'
 import { Route as Modulo101RouteImport } from './routes/modulo-101'
 import { Route as GenUiRouteImport } from './routes/gen-ui'
 import { Route as DisplacementCoversRouteImport } from './routes/displacement-covers'
@@ -25,6 +26,11 @@ const SohamRoute = SohamRouteImport.update({
 const ParallelTriples101Route = ParallelTriples101RouteImport.update({
   id: '/parallel-triples-101',
   path: '/parallel-triples-101',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParallelRowsRoute = ParallelRowsRouteImport.update({
+  id: '/parallel-rows',
+  path: '/parallel-rows',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Modulo101Route = Modulo101RouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/displacement-covers': typeof DisplacementCoversRoute
   '/gen-ui': typeof GenUiRoute
   '/modulo-101': typeof Modulo101Route
+  '/parallel-rows': typeof ParallelRowsRoute
   '/parallel-triples-101': typeof ParallelTriples101Route
   '/soham': typeof SohamRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
+    | '/parallel-rows'
     | '/parallel-triples-101'
     | '/soham'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
+    | '/parallel-rows'
     | '/parallel-triples-101'
     | '/soham'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/displacement-covers'
     | '/gen-ui'
     | '/modulo-101'
+    | '/parallel-rows'
     | '/parallel-triples-101'
     | '/soham'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   DisplacementCoversRoute: typeof DisplacementCoversRoute
   GenUiRoute: typeof GenUiRoute
   Modulo101Route: typeof Modulo101Route
+  ParallelRowsRoute: typeof ParallelRowsRoute
   ParallelTriples101Route: typeof ParallelTriples101Route
   SohamRoute: typeof SohamRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/parallel-triples-101'
       fullPath: '/parallel-triples-101'
       preLoaderRoute: typeof ParallelTriples101RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parallel-rows': {
+      id: '/parallel-rows'
+      path: '/parallel-rows'
+      fullPath: '/parallel-rows'
+      preLoaderRoute: typeof ParallelRowsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/modulo-101': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisplacementCoversRoute: DisplacementCoversRoute,
   GenUiRoute: GenUiRoute,
   Modulo101Route: Modulo101Route,
+  ParallelRowsRoute: ParallelRowsRoute,
   ParallelTriples101Route: ParallelTriples101Route,
   SohamRoute: SohamRoute,
 }

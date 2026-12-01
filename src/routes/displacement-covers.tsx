@@ -8,7 +8,7 @@ const description =
 const url = 'https://igorsilva.pro/displacement-covers';
 const assets = '/papers/displacement-covers';
 const archive =
-	'https://github.com/igor9silva/open-math-agents/tree/0a668a66be86bb2ebaca9d4e73b75cdf26cd3092/research/erdos142/displacement-covers';
+	'https://github.com/igor9silva/open-math-agents/tree/2f96142e8f9772be6a85b6dbb9e6ebb01e8ce5c1/research/erdos142/displacement-covers';
 const imageDescription = 'Four pairs of triples marked on the same set of twenty integers.';
 
 export const Route = createFileRoute('/displacement-covers')({
@@ -85,10 +85,11 @@ function DisplacementCovers() {
 								gaps, 1 and 5.
 							</p>
 							<p>
-								The paper gives a criterion for any finite list of allowed steps. If
-								every gap can occur individually, all gaps up to Q can occur
-								together. The proof uses James Singer’s 1938 construction of cyclic
-								difference sets.{' '}
+								For any allowed steps, two or three suffice whenever the whole
+								list works. If no pair works, the list contains a scaled copy of
+								one of five triples. Of the 16,777,215 nonempty choices of steps
+								from 1 through 24, exactly 168 fail. The construction uses
+								cyclic difference sets introduced by James Singer in 1938.{' '}
 								<a href="https://arxiv.org/html/1702.02631v6#S3">
 									Singer’s theorem
 								</a>
@@ -97,10 +98,10 @@ function DisplacementCovers() {
 						<section>
 							<h2>What was checked</h2>
 							<p>
-								Lean verifies the explicit linear span for steps 1, 3 and 4, the
-								sharp 42-span example and the construction from a supplied perfect
-								difference set. The square-root bound for arbitrary Q also uses
-								Singer’s published existence theorem.{' '}
+								Lean verifies the construction for every finite choice of positive
+								steps, the five triples and the formula counting the choices that
+								fail. The proofs include Singer’s classical theorem, the optimal
+								square-root growth and the sharp span of 42 for the example above.{' '}
 								<a href={archive}>Proofs and reproduction instructions</a>
 							</p>
 							<p>

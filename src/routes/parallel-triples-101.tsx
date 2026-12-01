@@ -8,7 +8,7 @@ const description =
 const url = 'https://igorsilva.pro/parallel-triples-101';
 const assets = '/papers/parallel-triples-101';
 const archive =
-	'https://github.com/igor9silva/open-math-agents/tree/87a0cdac917d143b98cd61567fe1c049e9b24833/research/erdos142/parallel-triples-101';
+	'https://github.com/igor9silva/open-math-agents/tree/bc6186f766201c87712f3ee80e39f2f8c47839f8/research/erdos142/parallel-triples-101';
 
 export const Route = createFileRoute('/parallel-triples-101')({
 	head: () => ({
@@ -112,11 +112,11 @@ function ParallelTriples() {
 						<section>
 							<h2>Checking the result</h2>
 							<p>
-								Lean checks that nine triples force the 27-mark clock shown above.
-								At a fixed step, its rotations and reflections give 202 distinct
-								clocks. Lean also verifies both shortest intervals and every
-								equality case. Two independent searches give the complete cyclic
-								catalogue, including the patterns with eight triples.{' '}
+								Lean checks the maximum for every size through 31 and every fixed
+								step. Nine triples force the 27-mark clock shown above. Eight triples
+								allow at most 29 marks, and seven can coexist with 31. The proof
+								also classifies the shortest integer examples. Two independent
+								searches count every eight-triple configuration.{' '}
 								<a href={archive}>Research archive</a>
 							</p>
 							<p>

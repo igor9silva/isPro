@@ -72,6 +72,9 @@ function Modulo101() {
 								<a className="mod101-pdf" href={assets + '/paper.pdf'}>
 									Read the paper <span>PDF · 6 pages</span>
 								</a>
+								<a href="https://hexagonmath.org/2612.00512v1">
+									Read on Hexagon <span>hexagon:2612.00512v1</span>
+								</a>
 								<a href={assets + '/supplement.zip'} download>
 									Download the supplement <span>(ZIP)</span>
 								</a>
